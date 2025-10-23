@@ -47,7 +47,8 @@ MidiMessageSequence::MidiMessageSequence (const MidiMessageSequence& other)
 {
     list.addCopiesOf (other.list);
 
-    for (int i = 0; i < list.size(); ++i)
+    const auto numEvents = list.size();
+    for (int i = 0; i < numEvents; ++i)
     {
         auto noteOffIndex = other.getIndexOfMatchingKeyUp (i);
 
@@ -114,7 +115,8 @@ int MidiMessageSequence::getIndexOfMatchingKeyUp (int index) const noexcept
     {
         if (auto* noteOff = meh->noteOffObject)
         {
-            for (int i = index; i < list.size(); ++i)
+            const auto numEvents = list.size();
+            for (int i = index; i < numEvents; ++i)
                 if (list.getUnchecked (i) == noteOff)
                     return i;
 
@@ -237,7 +239,8 @@ void MidiMessageSequence::sort() noexcept
 
 void MidiMessageSequence::updateMatchedPairs() noexcept
 {
-    for (int i = 0; i < list.size(); ++i)
+    const auto numEvents = list.size();
+    for (int i = 0; i < numEvents; ++i)
     {
         auto* meh = list.getUnchecked (i);
         auto& m1 = meh->message;
